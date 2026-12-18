@@ -11,7 +11,8 @@
 | 要做的事 | 修改位置与复核重点 |
 | --- | --- |
 | 调整适用场景或使用示例 | [根 README](../README.md) 面向使用者。预测服务是演示，仓库不提供该接口。规划中的 Skill 与已有能力分开写。 |
-| 修改 Agent 的工作方式 | 从 [SKILL.md](../skills/project-memory/SKILL.md) 进入。主文保留独立可用的最小流程，细节按需放入[采用与迁移](../skills/project-memory/references/adoption.md)、[实施与交接](../skills/project-memory/references/work.md)或[审计与反馈](../skills/project-memory/references/audit.md)。 |
+| 修改通用工作记忆 | [work-memory 主文](../skills/work-memory/SKILL.md)须能在只有对话的场景下独立使用。[跨行业实例](../skills/work-memory/references/examples.md)提供可选的检查思路。复核[项目线索判断、交接与披露场景](testing/work-memory行为评估.md)。 |
+| 修改软件项目记忆 | 从 [project-memory 主文](../skills/project-memory/SKILL.md) 进入。主文保留独立可用的最小流程，细节按需放入[采用与迁移](../skills/project-memory/references/adoption.md)、[实施与交接](../skills/project-memory/references/work.md)或[审计与反馈](../skills/project-memory/references/audit.md)。 |
 | 修改命令、默认路径或写入行为 | 对照 [memory.py](../skills/project-memory/scripts/memory.py) 的参数定义、实际输出与[工具说明](../skills/project-memory/references/tools.md)。脚本使用 Python 3.9+ 标准库，使用 Skill 本身无需运行脚本。 |
 | 修改生成的文档 | 编辑[模板源文件](../skills/project-memory/assets/)，复核脚本中的占位符替换、索引和审计逻辑。检查渲染后的项目，保留用户手写内容。 |
 | 增加独立 Skill | 以 `skills/<名称>/SKILL.md` 为入口，配套资料放在同一目录内。更新根 README 和[仓库检查](../scripts/check_docs.py)的覆盖范围。 |
@@ -32,14 +33,15 @@ python3 -I -B scripts/check_docs.py
 - 改计划或交接时，关注本地验证与验收范围、缺失依据、关闭事项后保留历史索引。改迁移或技术参考时，关注相对链接、写入边界和来源变更。
 - 需要单独复现时可以运行 `python3 -I -B tests/test_project_memory.py -v Memory.test_no_implicit_entry_in_any_mode`，替换最后的测试名即可。
 
-只读审计可单独运行以下两条命令。
+只读审计可按范围单独运行以下命令。
 
 ```sh
 python3 -I -B skills/project-memory/scripts/memory.py audit . --index docs/README.md --entry AGENTS.md --entry README.md --strict
 python3 -I -B skills/project-memory/scripts/memory.py audit skills/project-memory --index references/tools.md --strict
+python3 -I -B skills/project-memory/scripts/memory.py audit skills/work-memory --index references/examples.md --entry SKILL.md --strict
 ```
 
-第一条检查根目录和 `docs/`，包括两个入口到本指南的直接链接。第二条以 Skill 自身为根，覆盖 `SKILL.md` 和 `references/`。模板中的 `@INDEX@`、`STATUS.md` 等目标在生成项目时才确定，直接审计源模板会误报。
+第一条检查根目录和 `docs/`，包括两个入口到本指南的直接链接。后两条分别以各 Skill 自身为根，覆盖 `SKILL.md` 和 `references/`。模板中的 `@INDEX@`、`STATUS.md` 等目标在生成项目时才确定，直接审计源模板会误报。
 
 结构检查不判断文字是否准确。改动说明时，选一条真实请求，从入口走到依据和预期结果。改动命令时，额外在临时项目回放受影响的参数和失败场景。宿主自动加载、安装和发布分别需要对应环境的证据。
 

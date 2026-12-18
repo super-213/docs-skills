@@ -32,5 +32,15 @@ if __name__ == "__main__":
         "--strict",
     )
     run(TOOL, "audit", str(SKILL), "--index", "references/tools.md", "--strict")
+    run(
+        TOOL,
+        "audit",
+        "skills/work-memory",
+        "--index",
+        "references/examples.md",
+        "--entry",
+        "SKILL.md",
+        "--strict",
+    )
     run(ROOT / "tests/test_project_memory.py", "-v")
     print("文档检查通过")
